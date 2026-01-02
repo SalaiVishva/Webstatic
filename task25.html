@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task 25</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            height: 100vh;
+            background-image: url(../img/chill.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-box {
+            background-color: rgba(114, 101, 101, 0.735);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px rgba(246, 245, 245, 0.5);
+            width: 100%;
+            max-width: 400px;
+        }
+        #messageBox {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            z-index: 1050;
+            width: 300px;
+        }
+        #messageBox img {
+            height: 100px;
+            width: 100px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Message Card -->
+    <div id="messageBox">
+        <div class="card text-center">
+            <div class="card-body">
+                <img id="msgImage" src="" alt="status-image" class="mb-3">
+                <h5 id="msgTitle" class="card-title"></h5>
+                <p id="msgText" class="card-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-box">
+        <form id="loginForm" novalidate>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email">
+                <div class="invalid-feedback">
+                    Please enter a valid email.
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password">
+                <div class="invalid-feedback">
+                    Please enter your password.
+                </div>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+        </form>
+    </div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        const msgBox = document.getElementById('messageBox');
+        const msgImage = document.getElementById('msgImage');
+        const msgTitle = document.getElementById('msgTitle');
+        const msgText = document.getElementById('msgText');
+
+        let isValid = false;
+        emailInput.classList.remove('is-invalid');
+        passwordInput.classList.remove('is-invalid');
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(email=="salaivishvaruban1642@gmail.com"&&password==123)
+    {
+        isValid=true;
+    }
+        if (email === '') {
+            emailInput.classList.add('is-invalid');
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            emailInput.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        if (password === '') {
+            passwordInput.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        msgBox.style.display = 'block';
+
+        if (isValid) {
+            msgImage.src = "https://cdn-icons-png.flaticon.com/512/190/190411.png";
+            msgTitle.textContent = "Login Successful";
+            msgText.textContent = "Welcome back!";
+        } else {
+            msgImage.src = "https://cdn-icons-png.flaticon.com/512/463/463612.png";
+            msgTitle.textContent = "Login Failed";
+
+            if (email === '' && password === '') {
+                msgText.textContent = "Both fields are required.";
+            } else if (!emailPattern.test(email) && password !== '') {
+                msgText.textContent = "Please enter a valid email.";
+            } else if (email !== '' && password === '') {
+                msgText.textContent = "Password cannot be empty.";
+            } else {
+                msgText.textContent = "Please correct the highlighted errors.";
+            }
+        }
+
+        setTimeout(() => {
+            msgBox.style.display = 'none';
+            if (isValid) {
+                emailInput.value = '';
+                passwordInput.value = '';
+            }
+        }, 2500);
+    });
+</script>
+
+</body>
+</html>
